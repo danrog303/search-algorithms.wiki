@@ -318,3 +318,88 @@ Wstaw(Drzewo, nowyWezel)
   1. wezel = wezel.prawy
 2. return wezel
 `
+
+## Metoda Knutha-Morrisa-Pratta
+
+### Opis algorytmu
+Algorytm KMP działa według zasady, że po wystąpieniu niezgodności ze wzorcem, wzorzec sam w sobie zawiera informację, gdzie rozpocząć kolejną próbę dopasowania. Oznacza to, że omija on już dopasowane znaki. Dzięki temu algorytm działa liniowo względem długości przeszukiwanego tekstu i wzorca. Występuje wtedy oszczędność czasu przeszukiwania szczególnie przy większych wzorcach.
+
+### Plusy algorytmu:
+- krótszy czas przeszukiwania
+- łatwy do zrozumienia
+### Minusy algorytmu:
+- dłuższy czas obliczania tablicy
+- istnieją wyjątki, kiedy nie jest zbyt efektywny
+
+## Algorytm Boyera-Moore'a
+### Opis algorytmu
+Algorytm Boyera-Moore'a Jest to schemat szukający danego ciągu znaków w innym zbiorze.
+
+Zbór A musi posiadać więcej symboli niż zbór B, którego szukamy. Zbór A czytany jest od lewej a Zbór B jest czytany i porównywany od prawej. 
+
+Łańcuch, który szukamy jest porównywany z początkiem zbioru A, po czym porównuje fragment wybranego ciągu ze zbioru B i sprawdza ostatni znak czy jest taki sam. Równocześnie gdy nie zgadza się znak kończący, przesuwa zbór B o jedno w prawo. Jeżeli znak kończący jest identyczny, dokonuje porównania następnych znaku zbioru B z kolejnym elementem zbioru A.
+
+Gdy porówna cały zbór B i pojawi się nie pasujący element w zbiorze A, przesuwamy zbór B o długość fragmentu szukanego względem zbioru A.
+
+W przypadku, którym w zborze B znajduję się identyczne elementy jest przesuwany tylko o długość nie psujących znaków. Jeżeli zbiór B nie może wykonać przesunięcia bądź przeskoku względem zboru A algorytm przestaje przeszukiwać.
+
+### Uproszczone wyszukiwanie
+![image](https://user-images.githubusercontent.com/57272901/169762420-536e2ab9-2b3a-4773-bd28-4c2ecf575336.png)
+
+### Heurystyki good-suffix shift
+W poniższym przypadku szukamy ciągu znaków ZCTAZTZXT i fragment ZXT pojawia się we wzorcu dwa razy oraz został dopasowany na samym początku. Kolejno przesuwamy szukany ciąg, aż do drugiego fragmentu ZXT. Spowoduje to przeskok o sześć znaków i wyszukanie wszystkich pasujących znaków.
+
+![image](https://user-images.githubusercontent.com/57272901/169762460-0ace68e7-7757-489d-9efd-cb683b3fccea.png)
+
+### Heurystyki bad-character shift
+Przykład poniżej składa się z tekstu ASDDSDASDWSSDDDDASi szukanego wzorca SSDDDDAS.
+
+W pierwszym kroku pasuje do siebie fragment DAS. Nie powtarza się on jednak we wzorcu. Pierwszą niepasującą literą w tekście jest S, dlatego we wzorze szukamy pierwszej napotkanej litery S. Znajduje się ona na drugim miejscu, licząc od lewej strony. Przesuwamy więc wzorzec do tej litery w prawo i sprawdzamy, ile pierwszych znaków pokrywa się z tekstem. Jest to tylko pierwsza litera. Kolejną literą, która nie znalazła pokrycia ze wzorcem, jest litera numer 10, czyli W.
+
+Następnie sprawdzamy czy litera W znajduje się we wzorcu. Nie ma jej, więc przesuwamy o całą długość wzorzec, czyli w przypadku poniżej do końca tekstu. Wszystkie litery znalazły pokrycie, więc algorytm znalazł pasujący tekst.
+
+![image](https://user-images.githubusercontent.com/57272901/169762547-22ba072d-f651-407d-8408-3dda2da8e896.png)
+
+Oczekiwany czas działania: I(p + T / p)
+
+Gdzie:
+- I – indeks pierwszego wystąpienia znaku I we wzorcu p od prawej strony
+- p - ilość znaków wzorca
+- T- ilość znaków tekstu przeszukiwanego
+
+### Plusy algorytmu:
+- Przeskakiwanie o długość szukanego słowa,
+- Nie cofamy się w przeszukiwanym tekście w przypadku stwierdzenia niezgodności ze wzorcem,
+- Podczas dopasowywania szukanego ciągu nie pomija żadnego pasującego fragmentu tekstu.
+### Minusy algorytmu:
+- Duża złożoność obliczeniowa i pamięciowa,
+- Im więcej jest znaków w łańcuch tekstu przeszukiwanego i wzorca tym dłuższy jest czas znalezienie wyniku.
+
+## Algorytm Rabina-Karpa
+### Opis algorytmu
+
+Algorytm Rabina-Karpa - to algorytm, który umożliwia użytkownikowi wyszukiwanie lub dopasowywanie łańcuchów poszczególnych wzorców w tekście za pomocą funkcji skrótu, czyli tak zwanego hashing-u. Jego charakterystyczny sposób działania opiera się na filtrowaniu znaków w ciągu. W początkowej fazie działania algorytmu nie przechodzi on przez każdy znak, jak to robi algorytm dopasowania ciągów naiwnych, tylko filtruje znaki, które nie pasują, a następnie przeprowadza porównanie.
+
+Jego główna zasada działania opiera się na funkcji Hashowania czyli porównywaniu wartości ciągu przeszukiwanego z ciągiem poszukiwanym. Dopiero po zwróceniu takiej samej sumy wartości sprawdza czy ciąg jest identyczny. 
+
+Przyjmujemy, że:
+
+|wzorzec| = m, |tekst| = n oraz n >= m.
+
+Funkcja mieszająca (haszująca) umożliwia bowiem obliczanie pewnej wartości (kodu) podsłowa teksti=tekst[i..i+m-1] tekstu wejściowego. Jeśli h(teksti)=h(wzorzec), to z bardzo dużym prawdopodobieństwem wzorzec występuje w tekscie na i-tym miejscu. Efektywność algorytmu wynika z możliwości szybkiego obliczenia wartości h(teksti+1), jeżeli wartość h(teksti) jest już znana.
+
+Zakładamy, że alfabet składa się z r symboli i każdemu z nich przypisana jest wartość liczbowa (np. z tablicy znaków ASCII). Niech q będzie pewną, bardzo dużą liczbą pierwszą (np. taką, że q(r+1) nie powoduje nadmiaru). Jeśli z jest tekstem o długości m, to wówczas funkcję haszującą h definiujemy jako:
+
+![image](https://user-images.githubusercontent.com/57272901/169762888-74ede1c0-59de-4ea3-bf8b-bbf8f995e34c.png)
+
+### Plusy algorytmu:
+- Dobrze przemyślana funkcja hashujaca może być efektywna i łatwa do implementacji,
+- Znakomity w wyszukiwaniu wielowzorcowym. Jeżeli chcemy wyszukać w tekście wielokrotnie powtarzający się wzorzec, wystarczy stworzyć prostą wersję algorytmu Rabina-Karpa używającą filtru Blooma do sprawdzania czy skrót sprawdzanego podciągu jest równy skrótowi podciągu przez nas poszukiwanego.
+### Minusy algorytmu:
+- Istnieje znacznie więcej szybszych algorytmów dopasowujących wzorzec do podanego łańcucha znaków,
+- Algorytm Rabina-Karpa jest gorszy w wyszukiwaniu pojedynczego wzorca od algorytmów takich jak Knutha-Morrisa-Pratta czy Boyer’a-Moore’a, ponieważ jest najwolniejszy w przypadku pesymistycznego ułożenia ciągu.
+
+### Złożoność czasowa
+
+O(N*M) jest najgorszym przypadkiem złożoności czasowej, w której cały podciąg jest równy łańcuchowi wzorca. Dzieje się tak, ponieważ sprawdzamy znak po znaku, gdy wartość skrótu jest taka sama, więc sprawdzenie każdego podciągu zajmuje O(M) czasu. Najlepsza i średnia jest złożoność czasowa O(N+M), gdzie N to długość ciągu tekstowego, a M to długość ciągu wzoru.
+
