@@ -5,6 +5,7 @@
 
 ## Strona techniczna
 1. [Uruchomienie i kompilacja](https://github.com/danrog303/search-algorithms/wiki/Uruchomienie-i-kompilacja)
+2. [Organizacja repozytorium](https://github.com/danrog303/search-algorithms/wiki/Organizacja-repozytorium)
 
 ## Algorytmy
 1. [Ogólny opis algorytmów wyszukiwania](https://github.com/danrog303/search-algorithms/wiki/Og%C3%B3lny-opis-algorytm%C3%B3w-wyszukiwania)
