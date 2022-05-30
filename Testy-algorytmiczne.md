@@ -10,3 +10,22 @@ Testy integracyjne obejmą testowanie programu ze wszystkimi zaimplementowanymi
 algorytmami i interfejsem użytkownika pod względem wspólnego funkcjonowania
 algorytmów, przyjmowania danych przez funkcje sortujące dane i zwracania
 oczekiwanych rezultatów.
+
+### Informacje na temat testowania interfejsu
+
+W testach interfejsu przewidywane jest sprawdzenie poprawności działania interfejsu
+(działanie przycisków, wprowadzanie i przechwytywanie danych) i zwracanie wyników
+przez testowane algorytmy (prawidłowe wyświetlanie wyników).
+Testy odbędą się za poprzez porównywanie wyników otrzymywanych podczas testów
+jednostkowych, z wynikami otrzymywanymi w interfejsie graficznym aplikacji przy
+wprowadzaniu do programu identycznego zestawy danych.
+
+### Informacje na temat testowania algorytmów
+
+Podczas testowania algorytmów przewidywane jest testowanie poprawności
+zwracanych przez algorytmy rezultatów (poprawnego funkcjonowania) oraz testowanie
+algorytmów pod względem wydajności (testowanie czasu wykonania algorytmów).
+Algorytmy sortowania testowane będą za pomocą funkcji zwracającej czas wykonania
+(sortowania i zwracania wprowadzonych danych) poszczególnych algorytmów, a
+testowanie poprawności działania, odbędzie się poprzez przeprowadzenie testów
+jednostkowych dla każdego z algorytmów.
