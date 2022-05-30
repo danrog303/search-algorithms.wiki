@@ -1,0 +1,1 @@
+Opis organizacji repozytorium (za co odpowiadają poszczególne foldery z kodem źródłowym).
