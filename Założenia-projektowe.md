@@ -13,4 +13,5 @@ Opracowane zostały następujące algorytmy:
 
 Ponadto, do wizualizacji rezultatów sprawdzonych algorytmów został przygotowany interfejs użytkownika, a stworzone testy jednostkowe czuwają nad poprawnością ich działania.
 
+[dopisać że w trakcie prowadzenia projektu duży nacisk kładliśmy na jakość kodu źródłowego oraz trzymanie się dobrych praktyk programistycznych - wymienić np. jakich (poprawne reguły nazewnictwa, ...)]
 Wszystkie algorytmy, interfejs użytkownika oraz testy jednostkowe realizowane są w języku C#, a kody źródłowe znajdują się w repozytorium projektu.
