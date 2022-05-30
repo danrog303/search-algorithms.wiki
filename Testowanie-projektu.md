@@ -29,3 +29,7 @@ Algorytmy sortowania testowane będą za pomocą funkcji zwracającej czas wykon
 (sortowania i zwracania wprowadzonych danych) poszczególnych algorytmów, a
 testowanie poprawności działania, odbędzie się poprzez przeprowadzenie testów
 jednostkowych dla każdego z algorytmów.
+
+### Status  
+![CI Badge](https://github.com/danrog303/search-algorithms/actions/workflows/ci.yml/badge.svg)  
+Powyżej znajduje się odznaka statusu ciągłej integracji. Jeśli wyświetla ona napis `passing`, oznacza to, że ostatnio dodany kod źródłowy prawidłowo się kompiluje oraz żaden test jednostkowy nie wykrył nieprawidłowości. Jeśli odznaka wyświetla napis `failing`, oznacza to że musiał nastąpić jakiś krytyczny błąd w konfiguracji repozytorium. W normalnym wypadku odznaka nigdy nie powinna wskazać statusu `failing`, gdyż ewentualne nieprawidłowości powinny być wykrywane już na etapie zgłaszania pull requestów. 
