@@ -1,0 +1,1 @@
+Opis jak uruchomić i skompilować kod
