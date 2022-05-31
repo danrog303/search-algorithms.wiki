@@ -1,10 +1,7 @@
-# ???
-
-## Sortowanie przez wstawianie
+## Wyszukiwanie Sekwencyjne
 
 ### Opis algorytmu
-
-Algorytm sortowania przez wstawianie(insertion sort) przechodzi przez każdy element tablicy i porównuje je z kluczem. Jeżeli klucz i element są takie same, to algorytm zwraca jego indeks. Działa do momentu „przejścia” całej tablicy.
+Algorytm wyszukiwania sekwencyjnego przechodzi przez każdy element zbioru danych po kolei i sprawdza czy pasuje do klucza. W przypadku, gdy odnaleziono dopasowanie to zwraca on indeks miejsca, w którym je odnaleziono i kończy działanie. W przypadku nie znalezienia dopasowania kończy działanie bez zwracania.
 
 ### Plusy algorytmu:
 - Stosunkowo prosty w implementacji.
