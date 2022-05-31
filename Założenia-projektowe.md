@@ -17,3 +17,5 @@ Ponadto, do wizualizacji rezultatów działania algorytmów zostały przygotowan
 ## Założenia projektowe
 
 Podczas rozwoju projektu głównym celem było utrzymanie kodu o możliwie jak najlepszej jakości oraz trzymanie się poprawnych praktyk programistycznych. Dołożyliśmy wszelkich starań, aby kod nie łamał [oficjalnych wskazówek Microsoftu](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions) dotyczących dobrych praktyk programowania w języku C#.
+
+Stworzony przez nas kod źródłowy stara się przewidzieć wszelkie przypadki krytyczne, dzięki czemu zawsze mamy pewność, co dokładnie wydarzy się po wprowadzeniu pewnych danych.
