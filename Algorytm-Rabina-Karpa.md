@@ -24,6 +24,8 @@ Zakładamy, że alfabet składa się z r symboli i każdemu z nich przypisana je
 
 ### Złożoność czasowa
 Najgorszym możliwym przypadkiem w kontekście złożoności czasowej jest sytuacja, w której podciąg jest równy łańcuchowi wzorca (wszystkie znaki wzorca i tekstu są takie same ). Wtedy złożoność czasowa wynosi O ( N * M ), ponieważ kolejno sprawdzany jest znak po znaku.  
+
 Przykład : pat[] = “AAA” oraz txt[] = “AAAAAAA”. 
+
 Średni i najlepszy czas działania algorytmu Rabina-Karpa wynosi O (N + M) gdzie N to długość ciągu tekstowego, a M to długość ciągu wzoru.    
 
