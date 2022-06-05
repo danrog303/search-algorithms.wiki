@@ -23,6 +23,7 @@ Zakładamy, że alfabet składa się z r symboli i każdemu z nich przypisana je
 - Algorytm Rabina-Karpa jest gorszy w wyszukiwaniu pojedynczego wzorca od algorytmów takich jak Knutha-Morrisa-Pratta czy Boyer’a-Moore’a, ponieważ jest najwolniejszy w przypadku pesymistycznego ułożenia ciągu.
 
 ### Złożoność czasowa
-
-O(N*M) jest najgorszym przypadkiem złożoności czasowej, w której cały podciąg jest równy łańcuchowi wzorca. Dzieje się tak, ponieważ sprawdzamy znak po znaku, gdy wartość skrótu jest taka sama, więc sprawdzenie każdego podciągu zajmuje O(M) czasu. Najlepsza i średnia jest złożoność czasowa O(N+M), gdzie N to długość ciągu tekstowego, a M to długość ciągu wzoru.
+Najgorszym możliwym przypadkiem w kontekście złożoności czasowej jest sytuacja, w której podciąg jest równy łańcuchowi wzorca (wszystkie znaki wzorca i tekstu są takie same ). Wtedy złożoność czasowa wynosi O ( N * M ), ponieważ kolejno sprawdzany jest znak po znaku.  
+Przykład : pat[] = “AAA” oraz txt[] = “AAAAAAA”. 
+Średni i najlepszy czas działania algorytmu Rabina-Karpa wynosi O (N + M) gdzie N to długość ciągu tekstowego, a M to długość ciągu wzoru.    
 
