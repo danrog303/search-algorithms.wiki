@@ -17,10 +17,15 @@ Warto zaznaczyć, że funkcja haszująca sugerowana przez Rabina i Karpa oblicza
 Na przykład, jeśli wszystkie możliwe znaki mają wartość od 1 do 10, wartość numeryczna „122” wyniesie 122. Liczba możliwych znaków jest większa niż 10 (dokładnie 256), a długość wzoru może być duża. Tak więc wartości liczbowe nie mogą być przechowywane jako liczby całkowite. Dlatego wartość liczbowa jest obliczana za pomocą arytmetyki modularnej, aby upewnić się, że wartość skrótu może być przechowywana w zmiennej całkowitej. Aby wykonać ponowne hashowanie, musimy usunąć najbardziej znaczącą cyfrę, a następnie dodać nową, najmniej znaczącą cyfrę dla wartości hash. Rehashowanie odbywa się według następującego wzoru: 
  
 hash (txt [s + 1 .. s + m]) = (d (hash (txt [s .. s + m-1]) - txt [s] * h) + txt ([s + m]) mod q 
+
 hash (txt [s .. s + m-1]): Wartość hashu przy zmianie s. 
+
 hash (txt [s + 1 .. s + m]): Wartość hashu przy następnej zmianie (lub Shift s + 1) 
+
 d: Liczba znaków w alfabecie 
+
 q: liczba pierwsza 
+
 h: d ^ (m-1) 
  
 
