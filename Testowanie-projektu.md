@@ -1,34 +1,13 @@
-### Informacje na temat testów algorytmicznych
-
-Testy jednostkowe odbędą się poprzez zaimplementowanie osobnej funkcji, w której
-poszczególne algorytmy zostaną wyodrębnione z głównej części programu. Testy będą
-miały na celu sprawdzenie działania algorytmów sortujących (zwracanie oczekiwanych
-wyników przy wprowadzeniu ustalonych wartości), wykrycie ewentualnych błędów, jak i
-sprawdzenie wydajności algorytmów za pomocą funkcji mierzącej czas wykonania.
-
-Testy integracyjne obejmą testowanie programu ze wszystkimi zaimplementowanymi
-algorytmami i interfejsem użytkownika pod względem wspólnego funkcjonowania
-algorytmów, przyjmowania danych przez funkcje sortujące dane i zwracania
-oczekiwanych rezultatów.
+### Informacje na temat testów kodu źródłowego
+Kod źródłowy z podprojektu **SearchAlgorithms.Core** jest testowany przez testy jednostkowe znajdujące się w podprojekcie **SearchAlgorithms.UnitTests**. Testy jednostkowe starają się przewidzieć każdy możliwy przypadek brzegowy i wykryć każde możliwe potencjalne nieprawidłowe działanie kodu. W repozytorium został wdrożony mechanizm **Github Actions**, którego użycie przeciwdziała dodaniu do repozytorium kodu, który nie przechodzi testów jednostkowych.
 
 ### Informacje na temat testowania interfejsu
-
-W testach interfejsu przewidywane jest sprawdzenie poprawności działania interfejsu
-(działanie przycisków, wprowadzanie i przechwytywanie danych) i zwracanie wyników
-przez testowane algorytmy (prawidłowe wyświetlanie wyników).
-Testy odbędą się za poprzez porównywanie wyników otrzymywanych podczas testów
-jednostkowych, z wynikami otrzymywanymi w interfejsie graficznym aplikacji przy
-wprowadzaniu do programu identycznego zestawy danych.
+Interfejs (graficzny oraz konsolowy) został przetestowany w sposób manualny. Nie przewiduje się tworzenia testów algorytmicznych dla interfejsu.
 
 ### Informacje na temat testowania algorytmów
-
-Podczas testowania algorytmów przewidywane jest testowanie poprawności
-zwracanych przez algorytmy rezultatów (poprawnego funkcjonowania) oraz testowanie
-algorytmów pod względem wydajności (testowanie czasu wykonania algorytmów).
-Algorytmy sortowania testowane będą za pomocą funkcji zwracającej czas wykonania
-(sortowania i zwracania wprowadzonych danych) poszczególnych algorytmów, a
-testowanie poprawności działania, odbędzie się poprzez przeprowadzenie testów
-jednostkowych dla każdego z algorytmów.
+Oprócz zaimplementowania szeregu szczegółowych testów jednostkowych, algorytmy są testowane jeszcze na dwa dodatkowe sposoby
+- przy użyciu przestrzeni nazw **SearchAlgorithms.Core.Testing.Timers** mierzony jest czas wykonywania algorytmów; czas jest podawany nie w milisekundach, ale w _jednostkach referencyjnych pomiaru_ - jedna _referencyjna jednostka pomiaru_ odpowiada czasowi obliczenia 4500 liczb pierwszych i powinna być zbliżona na każdym komputerze.
+- przy użyciu przestrzeni nazw **SearchAlgorithms.Core.Testing.Validators** sprawdzane jest, czy algorytm na pewno zwrócił poprawne wyniki (test jest realizowany poprzez porównanie zwróconych danych z danymi zwróconymi przez algorytm, o którym z góry wiadomo, że na pewno zawsze zwraca poprawne dane).
 
 ### Status  
 ![CI Badge](https://github.com/danrog303/search-algorithms/actions/workflows/ci.yml/badge.svg)  
