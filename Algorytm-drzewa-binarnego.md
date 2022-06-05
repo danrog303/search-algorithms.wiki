@@ -47,127 +47,104 @@ Znaczenie: Visit – „odwiedź”, Left – przejdź na lewe poddrzewo, Right 
 
 ![image](https://user-images.githubusercontent.com/57272901/169760461-be0a376c-b6d1-40fd-a4a3-93e605f0a14f.png)
 
-*Drzewo składniowe, AST jest to drzewo składni abstrakcyjnej, każdy węzeł tego drzewa reprezentują jakąś konstrukcje języka, jego synowie natomiast to znaczące składowe tej konstrukcji. Drzewa składniowe dla wyrażeń arytmetycznych zapisują w węzłach wewnętrznych operatory, a w liściach stałe oraz identyfikatory zmiennych.
+Działanie programu:
+Program ma za zadanie wyszukać wystąpienia podanego krótkiego łańcucha znaków(needle) w długim łańcuchu znaków(haystack). 
+![image](https://user-images.githubusercontent.com/97958715/172072587-3e574603-dc80-42be-b96b-fd0cd924a7d6.png)
 
-![image](https://user-images.githubusercontent.com/57272901/169760484-2be10cb0-8d1b-4193-9054-1fe7aa9d1d07.png)
 
-W przypadku takiego drzewa przejścia określa się również:
-- pre-order – prefiksowym, wynik odwiedzania poszczególnych węzłów jest trawestacją wyrażenia zawartego w strukturze AST do postaci przedrostkowej (Polish notation, notacja Łukasiewicza),
-- in-order – infiksowym, gdyż trawestuje wyrażenie do postaci wrostkowej,
-- post-order – postfiksowym, gdyż trawestuje wyrażenie do postaci przyrostkowej (odwrotna notacja polska).
+Długi łańcuch jest rozbijany na poszczególne znaki
+![image](https://user-images.githubusercontent.com/97958715/172072597-c7a25850-7f83-44dc-a6ea-713b31f40bb6.png)
 
-*TRAWESTACJA – synonim do przeróbki
+ 
+, które umieszczane są w drzewie binarnym za pomocą kodu umieszczonego w pliku BinaryTree.cs.
+Z tego względu program działa poprawnie tylko dla posortowanego łańcucha. Następnie z gotowego drzewa binarnego wyszukiwany jest łańcuch krótki, który musi być jednym znakiem, ze względu na to, że węzły drzewa binarnego odpowiadają konkretnym znakom.
 
-*POSTAĆ PRZEDSTROSTKOWA – sposób zapisu wyrażeń logicznych (a później arytmetycznych), podający najpierw operator, a potem operandy (argumenty). Według Jana Woleńskiego, notacja ta pozwala na łatwiejsze przeprowadzanie operacji na formułach o znacznej długości; formuły krótsze wydają się tu jednak mniej intuicyjne niż w notacji nawiasowej, stąd notacja Łukasiewicza jest rzadko spotykana w dydaktyce.
 
-N – negacja (Np, 'nieprawda, że p')
 
-C – implikacja (Cpq, 'jeżeli p, to q')
 
-A – alternatywa (Apq, 'p lub q')
 
-D – dysjunkcja (Dpq, 'p albo q')
 
-K – koniunkcja (Kpq, 'p i q')
+Każdy węzeł drzewa to obiekt:
+/// <summary>
+        /// Konstruktor umożliwiający stworzenie obiektu reprezentującego pojedynczy węzeł drzewa binarnego.
+        /// </summary>
+        /// <param name="data">Znak do zapisania w węźle</param>
+        /// <param name="elemNumber">Pozycja, na której znak pojawił się w oryginalnym łańcuchu</param>
+        public BinaryTreeNode(char data, int elemNumber)
+        {
+            this.Data = data;
+            this.ElemNumber = elemNumber;
+  }
 
-E – równoważność (Epq, 'p wtedy, i tylko wtedy, gdy q')
-
-Notacja Łukasiewicza:
-/ 7 + 2 3
-
-Notacja wrostkowa:
-7 / (2 + 3)
-
-*POSTAĆ WROSTKOWA – Zapis infiksowy (zapis wrostkowy) – klasyczny sposób zapisywania wyrażeń z binarnymi (dwuargumentowymi) operacjami arytmetycznymi (dodawanie, mnożenie, potęgowanie, itd.).
-
-### Schemat ogólny
-
-<arg_A> <operator> <arg_B>
-1 + 2
-7 / (2 + 3)
-
-*POSTAĆ PRZYROSTKOWA – Odwrotna notacja polska (ONP, ang. reverse Polish notation, RPN) – sposób zapisu wyrażeń arytmetycznych, w którym znak wykonywanej operacji umieszczony jest po operandach (zapis postfiksowy), a nie pomiędzy nimi jak w konwencjonalnym zapisie algebraicznym (zapis infiksowy) lub przed operandami jak w zwykłej notacji polskiej (zapis prefiksowy). Zapis ten pozwala na całkowitą rezygnację z użycia nawiasów w wyrażeniach, jako że jednoznacznie określa kolejność wykonywanych działań.
-
-Przykładowy konwencjonalny zapis:
-(2+3)×5
-w ONP wygląda tak:
-2 3 + 5 ×
-
-### Kodowanie Huffmana
-Dany jest alfabet źródłowy (zbiór symboli) 𝑆 = {𝑥1, ... , 𝑥𝑛} oraz zbiór stowarzyszonych z nim prawdopodobieństw 𝑃 = {𝑝1, ... , 𝑝𝑛} Symbolami są najczęściej bajty, choć nie ma żadnych przeszkód żeby było nimi coś innego (np. pary znaków). Prawdopodobieństwa mogą zostać z góry określone dla danego zestawu danych, np. poprzez wyznaczenie częstotliwości występowania znaków w tekstach danego języka. Częściej jednak wyznacza się je indywidualnie dla każdego zestawu danych. 
-
-Kodowanie Huffmana polega na utworzeniu słów kodowych (ciągów bitowych), których długość jest odwrotnie proporcjonalna do prawdopodobieństwa 𝑝𝑖 Tzn. im częściej dany symbol występuje (może wystąpić) w ciągu danych, tym mniej zajmie bitów.
-
-### Własności kodu Huffmana są następujące
-a) jest kodem prefiksowym; oznacza to, że żadne słowo kodowe nie jest początkiem
-innego słowa;
-
-b) średnia długość słowa kodowego jest najmniejsza spośród kodów prefiksowych;
-
-c) jeśli prawdopodobieństwa są różne, tzn. 𝑝𝑗 > 𝑝𝑖 to długość kodu dla symbolu 𝑥𝑗 jest
-nie większa od kodu dla symbolu 𝑥𝑖
-
-d) słowa kodu dwóch najmniej prawdopodobnych symboli mają równą długość.
-
-e) Kompresja polega na zastąpieniu symboli otrzymanymi kodami.
-
-![image](https://user-images.githubusercontent.com/57272901/169760983-2a14f9e6-f2ac-4c11-9fe6-41a94db0e90a.png)
-
-### Pseudokod
-Każdy węzeł drzewa to struktura
-
-![image](https://user-images.githubusercontent.com/57272901/169761030-ee3215d6-9833-48f0-8ceb-80d813188295.png)
-
-Gdzie:
-- up - wskazuje ojca danego węzła (dla korzenia pole to zawiera wskazanie puste)
-- left - wskazuje lewego syna
-- right - wskazuje prawego syna
-- data - dane dowolnego typu przechowywane przez węzeł
-
-### Tworzenie drzewa
-`Wstawianie węzła
+Tworzenie drzewa pseudokod:
+Wstawianie węzła
 Wstaw(Drzewo, nowyWezel)
 1. If (Drzewo.korzen==null)
-  1. Drzewo.korzen = nowyWezel,
-    2. return
-
+1. Drzewo.korzen = nowyWezel,
+2. return
 2. wezel = Drzewo.korzen
-
 3. While (wezel != null)
-  1. Ojciec = wezel
-  2. Jeśli (wezel.wartosc > nowyWezel.wartosc)
-    1. wezel = wezel.lewy
-  3. else
-    1. wezel = wezel.prawy
-
-4. nowyWezel.ojciec = Ojciec
-
-5. If (Ojciec.wartosc > nowyWezel.wartosc)
-  1. Ojciec.lewy= nowyWezel
-  2. else
-    1. Ojciec.prawy = nowyWezel
-`
-
-### Wyszukiwanie rekurencja
-
-`wezel = Znajdz(wezel, wartosc)
-1. Jeśli (wezel == null || wezel.wartosc = wartosc) return wezel
-
-2. Jeśli (wezel.wartosc < wartosc)
-  1. return Znajdz (wezel.lewy, wartosc)
-
+1. Ojciec = wezel
+2. Jeśli (wezel.wartosc > nowyWezel.wartosc)
+1. wezel = wezel.lewy
 3. else
-  1. return Znajdz (wezel.prawy, wartosc)
-`
+1. wezel = wezel.prawy
+4. nowyWezel.ojciec = Ojciec
+5. If (Ojciec.wartosc > nowyWezel.wartosc)
+1. Ojciec.lewy= nowyWezel
+1. else
+1. Ojciec.prawy = nowyWezel
+Wyszukiwanie rekurencja:
+wezel = Znajdz(wezel, wartosc)
+1. Jeśli (wezel == null || wezel.wartosc = wartosc) return wezel
+2. Jeśli (wezel.wartosc < wartosc)
+1. return Znajdz (wezel.lewy, wartosc)
+3. else
+1. return Znajdz (wezel.prawy, wartosc)
 
-### Wyszukiwanie iteracja
-
-`wezel = Znajdz(wezel, wartosc)
+Wyszukiwanie iteracja:
+wezel = Znajdz(wezel, wartosc)
 1. While (wezel != null && wezel.wartosc !=wartosc)
-  1. Jeśli (wezel.wartosc > wartosc)
-    1. wezel = wezel.lewy
-
+1. Jeśli (wezel.wartosc > wartosc)
+1. wezel = wezel.lewy
 2. else
-  1. wezel = wezel.prawy
+1. wezel = wezel.prawy
 2. return wezel
-`
+
+
+
+
+
+
+
+
+Ważne informacje o programie:
+Algorytm działa wyłącznie na posortowanych łańcuchach znaków i zwraca poprawne dane tylko wtedy, gdy szukamy wyłącznie jednego znaku.
+
+Plusy:
+Algorytm wyszukuje polskie znaki.
+
+Minusy:
+Długi czas wykonywania się względem innych algorytmów:
+![image](https://user-images.githubusercontent.com/97958715/172072613-41b5037a-5cc8-4522-9b25-0f6182f38c2d.png)
+ 
+Program działa tylko dla bardzo wąskiej grupy przypadków
+
+Wyszukiwanie w dużym zbiorze znaków powoduje błąd programu i wyświetlenie StackOverflowException z powodu wejścia w zbyt głęboką rekurencję. Granicą działania programu jest ok 15000 znaków. 
+
+
+
+Źródła:
+https://informatyka.2ap.pl/ftp/3d/algorytmy/podr%C4%99cznik_algorytmy.pdf
+https://cezarywalenciuk.pl/blog/programing/tworzenie-klasy-generycznej-i-drzewa-binarne
+https://pl.wikipedia.org/wiki/Przechodzenie_drzewa
+https://pl.wikipedia.org/wiki/Drzewo_binarne
+https://pl.wikipedia.org/wiki/Binarne_drzewo_poszukiwa%C5%84
+http://mblachnik.pl/lib/exe/fetch.php/dydaktyka/zajecia/asd/w/3_w_drzewa.pdf
+https://docplayer.pl/67087240-Podstawowe-pojecia-dotyczace-drzew-podstawowe-pojecia-dotyczace-grafow-przyklady-drzew-i-grafow.html
+https://www.youtube.com/watch?v=ERdgwm7Whwo&t=356s
+https://slideplayer.pl/slide/817615/2/images/8/DRZEWA+BINARNE+Drzewo+binarne+w+teorii+graf%C3%B3w+to+drzewo%2C+w+kt%C3%B3rym+stopie%C5%84+ka%C5%BCdego+wierzcho%C5%82ka+jest+nie+wi%C4%99kszy+od+3..jpg
+https://eduinf.waw.pl/inf/alg/001_search/0108.php
+
+
+
