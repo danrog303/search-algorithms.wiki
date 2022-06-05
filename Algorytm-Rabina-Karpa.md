@@ -1,31 +1,36 @@
 ## Algorytm Rabina-Karpa
 ### Opis algorytmu
 
-Algorytm Rabina-Karpa - to algorytm, który umożliwia użytkownikowi wyszukiwanie lub dopasowywanie łańcuchów poszczególnych wzorców w tekście za pomocą funkcji skrótu, czyli tak zwanego hashing-u. Jego charakterystyczny sposób działania opiera się na filtrowaniu znaków w ciągu. W początkowej fazie działania algorytmu nie przechodzi on przez każdy znak, jak to robi algorytm dopasowania ciągów naiwnych, tylko filtruje znaki, które nie pasują, a następnie przeprowadza porównanie.
 
-Jego główna zasada działania opiera się na funkcji Hashowania czyli porównywaniu wartości ciągu przeszukiwanego z ciągiem poszukiwanym. Dopiero po zwróceniu takiej samej sumy wartości sprawdza czy ciąg jest identyczny. 
+Algorytm Rabina-Karpa to algorytm, który umożliwia wyszukiwanie lub dopasowywanie łańcuchów poszczególnych wzorców w tekście za pomocą funkcji skrótu, czyli tak zwanego hashing-u. Jego charakterystyczny sposób działania opiera się na filtrowaniu znaków w ciągu. Podobnie jak algorytm dopasowania ciągów naiwnych, algorytm Rabina-Karpa również przesuwa się po kolejnych “elementach” wzoru (filtracja znaków). Jednakże w przeciwieństwie do algorytmu naiwnego, algorytm Rabina Karpa dopasowuje wartość skrótu wzorca do wartości skrótu bieżącego podciągu tekstu ( funkcja hashująca ). Jeśli wartość skrótu pokrywa się z wybranym podciągiem, to dopiero algorytm rozpoczyna dopasowywanie poszczególnych znaków. Z powyższego opisu można wywnioskować, że algorytm Rabina Karpa oblicza wartości skrótów dla następujących ciągów : 
+1) Samego wzoru (patternu). 
+2) Wszystkich podciągów tekstu o długości m. 
 
-Przyjmujemy, że:
+Jego główna zasada działania opiera się na wyżej wspomnianej funkcji Hashowania czyli porównywaniu wartości ciągu przeszukiwanego z ciągiem poszukiwanym. Dopiero po zwróceniu takiej samej sumy wartości sprawdza czy ciąg jest identyczny.   
 
-|wzorzec| = m, |tekst| = n oraz n >= m.
+Przyjmujemy, że: |wzorzec|=m, |tekst|=n oraz n>=m.  
 
-Funkcja mieszająca (haszująca) umożliwia bowiem obliczanie pewnej wartości (kodu) podsłowa teksti=tekst[i..i+m-1] tekstu wejściowego. Jeśli h(teksti)=h(wzorzec), to z bardzo dużym prawdopodobieństwem wzorzec występuje w tekscie na i-tym miejscu. Efektywność algorytmu wynika z możliwości szybkiego obliczenia wartości h(teksti+1), jeżeli wartość h(teksti) jest już znana.
+Funkcja mieszająca (haszująca) umożliwia bowiem obliczanie pewnej wartości (kodu) podciągu teksti=tekst[i..i+m-1] tekstu wejściowego. Efektywność algorytmu wynika z możliwości szybkiego obliczenia wartości h(teksti+1), jeżeli wartość h(teksti) jest już znana.  Jeśli h(teksti)=h(wzorzec), to z bardzo dużym prawdopodobieństwem wzorzec występuje w tekście na i-tym miejscu.  
 
-Zakładamy, że alfabet składa się z r symboli i każdemu z nich przypisana jest wartość liczbowa (np. z tablicy znaków ASCII). Niech q będzie pewną, bardzo dużą liczbą pierwszą (np. taką, że q(r+1) nie powoduje nadmiaru). Jeśli z jest tekstem o długości m, to wówczas funkcję haszującą h definiujemy jako:
+ 
+Warto zaznaczyć, że funkcja haszująca sugerowana przez Rabina i Karpa oblicza wartość całkowitą (typ danych int). 
+Na przykład, jeśli wszystkie możliwe znaki mają wartość od 1 do 10, wartość numeryczna „122” wyniesie 122. Liczba możliwych znaków jest większa niż 10 (dokładnie 256), a długość wzoru może być duża. Tak więc wartości liczbowe nie mogą być przechowywane jako liczby całkowite. Dlatego wartość liczbowa jest obliczana za pomocą arytmetyki modularnej, aby upewnić się, że wartość skrótu może być przechowywana w zmiennej całkowitej. Aby wykonać ponowne hashowanie, musimy usunąć najbardziej znaczącą cyfrę, a następnie dodać nową, najmniej znaczącą cyfrę dla wartości hash. Rehashowanie odbywa się według następującego wzoru: 
+ 
+hash (txt [s + 1 .. s + m]) = (d (hash (txt [s .. s + m-1]) - txt [s] * h) + txt ([s + m]) mod q 
+hash (txt [s .. s + m-1]): Wartość hashu przy zmianie s. 
+hash (txt [s + 1 .. s + m]): Wartość hashu przy następnej zmianie (lub Shift s + 1) 
+d: Liczba znaków w alfabecie 
+q: liczba pierwsza 
+h: d ^ (m-1) 
+ 
 
-![image](https://user-images.githubusercontent.com/57272901/169762888-74ede1c0-59de-4ea3-bf8b-bbf8f995e34c.png)
+Jak działa powyższe wyrażenie? 
+ 
+Obliczamy wartość dziesiętną bieżącego podciągu wykorzystując wartość poprzedniego. 
+Dla przykładu załóżmy, że długość podciągu (wzoru) wynosi 3, a ciąg to „23456”. 
+Obliczamy wartość pierwszego podciągu (czyli „234”) jako 234. 
+Wykonujemy następujące obliczenia, posługując się wyżej wspomnianym wzorem, w celu otrzymania następnego podciągu jakim jest “345”: 
+ 
+(234 - 2 * 100) * 10 + 5 = 345. 
 
-### Plusy algorytmu:
-- Dobrze przemyślana funkcja hashujaca może być efektywna i łatwa do implementacji,
-- Znakomity w wyszukiwaniu wielowzorcowym. Jeżeli chcemy wyszukać w tekście wielokrotnie powtarzający się wzorzec, wystarczy stworzyć prostą wersję algorytmu Rabina-Karpa używającą filtru Blooma do sprawdzania czy skrót sprawdzanego podciągu jest równy skrótowi podciągu przez nas poszukiwanego.
-### Minusy algorytmu:
-- Istnieje znacznie więcej szybszych algorytmów dopasowujących wzorzec do podanego łańcucha znaków,
-- Algorytm Rabina-Karpa jest gorszy w wyszukiwaniu pojedynczego wzorca od algorytmów takich jak Knutha-Morrisa-Pratta czy Boyer’a-Moore’a, ponieważ jest najwolniejszy w przypadku pesymistycznego ułożenia ciągu.
-
-### Złożoność czasowa
-Najgorszym możliwym przypadkiem w kontekście złożoności czasowej jest sytuacja, w której podciąg jest równy łańcuchowi wzorca (wszystkie znaki wzorca i tekstu są takie same ). Wtedy złożoność czasowa wynosi O ( N * M ), ponieważ kolejno sprawdzany jest znak po znaku.  
-
-Przykład : pat[] = “AAA” oraz txt[] = “AAAAAAA”. 
-
-Średni i najlepszy czas działania algorytmu Rabina-Karpa wynosi O (N + M) gdzie N to długość ciągu tekstowego, a M to długość ciągu wzoru.    
-
+ 
