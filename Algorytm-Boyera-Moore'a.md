@@ -1,4 +1,14 @@
 ## Algorytm Boyera-Moore'a
+
+### Implementacja
+> Implementację tego algorytmu można znaleźć w repozytorium GitHub, pod linkiem [BoyerMooreSearch.cs](https://github.com/danrog303/search-algorithms/blob/main/src/SearchAlgorithms.Core/Algorithms/BoyerMooreSearch.cs). Kod źródłowy zawiera komentarze, które umożliwiają łatwiejsze zinterpretowanie działania kodu.
+
+**Algorytm działa poprawnie dla:**  
+- łańcuchów o długości do 2147483648 (rozmiar zmiennej typu Int32)
+
+**Algorytm nie działa poprawnie dla:**  
+- znaków spoza tabeli ASCII, na przykład polskich znaków
+
 ### Opis algorytmu
 Algorytm Boyera-Moore'a Jest to schemat szukający danego ciągu znaków w innym zbiorze.
 
@@ -27,7 +37,7 @@ Następnie sprawdzamy czy litera W znajduje się we wzorcu. Nie ma jej, więc pr
 
 ![image](https://user-images.githubusercontent.com/57272901/169762547-22ba072d-f651-407d-8408-3dda2da8e896.png)
 
-Oczekiwany czas działania: I(p + T / p)
+Oczekiwany czas działania: `I(p + T / p)`
 
 Gdzie:
 - I – indeks pierwszego wystąpienia znaku I we wzorcu p od prawej strony
@@ -41,3 +51,4 @@ Gdzie:
 ### Minusy algorytmu:
 - Duża złożoność obliczeniowa i pamięciowa,
 - Im więcej jest znaków w łańcuch tekstu przeszukiwanego i wzorca tym dłuższy jest czas znalezienie wyniku.
+- Działa tylko dla znaków z tabeli ASCII
