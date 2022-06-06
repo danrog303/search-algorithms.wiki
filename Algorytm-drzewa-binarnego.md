@@ -1,4 +1,17 @@
 ## Drzewo binarne
+### Implementacja
+> Implementację tego algorytmu można znaleźć w repozytorium GitHub, pod linkiem [BinarySearch.cs](https://github.com/danrog303/search-algorithms/blob/main/src/SearchAlgorithms.Core/Algorithms/BinarySearch.cs). Kod źródłowy zawiera komentarze, które umożliwiają łatwiejsze zinterpretowanie działania kodu.
+
+**Algorytm działa poprawnie dla:**  
+- znaków niestandardowych, na przykład polskich znaków
+
+**Algorytm nie działa poprawnie dla:**  
+- łańcuchów o długości powyżej 10000 znaków (program wchodzi wtedy w zbyt głęboką rekurencję, co doprowadza w konsekwencji do krytycznego błędu przepełnienia stosu)
+- łańcuchów nieposortowanych (wyszukanie litery "a" we wzorcu "aabb" jest możliwe, ale we wzorcu "bbaa" zwrócone indeksy nie będą poprawne)
+- łańcuchów, w których szukany wzorzec ma więcej niż jeden znak (na przykład nie można wyszukać wzorca "ab" w tekście "abcabc", gdyż "ab" składa się z dwóch liter, a dopuszczalny jest wyłącznie jeden znak)
+
+### Opis algorytmu
+Algorytm KMP działa według zasady, że po wystąpieniu niezgodności ze wzorcem, wzorzec sam w sobie zawiera informację, gdzie rozpocząć kolejną próbę dopasowania. Oznacza to, że omija on już dopasowane znaki. Dzięki temu algorytm działa liniowo względem długości przeszukiwanego tekstu i wzorca. Występuje wtedy oszczędność czasu przeszukiwania szczególnie przy większych wzorcach.
 
 ### Czym jest drzewo binarne?
 
@@ -48,17 +61,16 @@ Znaczenie: Visit – „odwiedź”, Left – przejdź na lewe poddrzewo, Right 
 ![image](https://user-images.githubusercontent.com/57272901/169760461-be0a376c-b6d1-40fd-a4a3-93e605f0a14f.png)
 
 ## Działanie programu:
-Program ma za zadanie wyszukać wystąpienia podanego krótkiego łańcucha znaków(needle) w długim łańcuchu znaków(haystack). 
+Program ma za zadanie wyszukać wystąpienia podanego krótkiego łańcucha znaków (needle) w długim łańcuchu znaków (haystack). 
 
 ![image](https://user-images.githubusercontent.com/97958715/172072587-3e574603-dc80-42be-b96b-fd0cd924a7d6.png)
 
-
-Długi łańcuch jest rozbijany na poszczególne znaki
+Długi łańcuch jest rozbijany na poszczególne znaki...
 
 ![image](https://user-images.githubusercontent.com/97958715/172072597-c7a25850-7f83-44dc-a6ea-713b31f40bb6.png)
 
  
-, które umieszczane są w drzewie binarnym za pomocą kodu umieszczonego w pliku BinaryTree.cs.
+...które umieszczane są w drzewie binarnym za pomocą kodu umieszczonego w pliku BinaryTree.cs.
 Z tego względu program działa poprawnie tylko dla posortowanego łańcucha. Następnie z gotowego drzewa binarnego wyszukiwany jest łańcuch krótki, który musi być jednym znakiem, ze względu na to, że węzły drzewa binarnego odpowiadają konkretnym znakom.
 
 
@@ -68,15 +80,18 @@ Z tego względu program działa poprawnie tylko dla posortowanego łańcucha. Na
 
 Każdy węzeł drzewa to obiekt:
 
+```
 public BinaryTreeNode(char data, int elemNumber)
 {
    this.Data = data;
    this.ElemNumber = elemNumber;
 }
+```
 
 
 Tworzenie drzewa:
 Wstawianie węzła
+```
 Wstaw(Drzewo, nowyWezel)
 1. If (Drzewo.korzen==null)
 1. Drzewo.korzen = nowyWezel,
@@ -93,15 +108,19 @@ Wstaw(Drzewo, nowyWezel)
 1. Ojciec.lewy= nowyWezel
 1. else
 1. Ojciec.prawy = nowyWezel
+```
 Wyszukiwanie rekurencja:
+```
 wezel = Znajdz(wezel, wartosc)
 1. Jeśli (wezel == null || wezel.wartosc = wartosc) return wezel
 2. Jeśli (wezel.wartosc < wartosc)
 1. return Znajdz (wezel.lewy, wartosc)
 3. else
 1. return Znajdz (wezel.prawy, wartosc)
+```
 
 Wyszukiwanie iteracja:
+```
 wezel = Znajdz(wezel, wartosc)
 1. While (wezel != null && wezel.wartosc !=wartosc)
 1. Jeśli (wezel.wartosc > wartosc)
@@ -109,55 +128,32 @@ wezel = Znajdz(wezel, wartosc)
 2. else
 1. wezel = wezel.prawy
 2. return wezel
+```
 
-
-
-
-
-
-
-
-## Ważne informacje o programie:
-
+## Ważne informacje o algorytmie:
 Algorytm działa wyłącznie na posortowanych łańcuchach znaków i zwraca poprawne dane tylko wtedy, gdy szukamy wyłącznie jednego znaku.
 
 Plusy:
-
-Algorytm wyszukuje polskie znaki.
+- Algorytm wyszukuje znaki również spoza tabeli ASCII.
 
 Minusy:
+- Długi czas wykonywania się względem innych algorytmów:
+- Program działa tylko dla bardzo wąskiej grupy przypadków (mały rozmiar łańcucha źródłowego i możliwość szukania wyłącznie pojedynczych znaków)
 
-Długi czas wykonywania się względem innych algorytmów:
-
-![image](https://user-images.githubusercontent.com/97958715/172072613-41b5037a-5cc8-4522-9b25-0f6182f38c2d.png)
- 
-Program działa tylko dla bardzo wąskiej grupy przypadków
-
-Wyszukiwanie w dużym zbiorze znaków powoduje błąd programu i wyświetlenie StackOverflowException z powodu wejścia w zbyt głęboką rekurencję. Granicą działania programu jest dokładnie 8314 znaków w długim ciągu.(dla 8315 program już nie działa)
 
 
 
 Źródła:
-
-https://informatyka.2ap.pl/ftp/3d/algorytmy/podr%C4%99cznik_algorytmy.pdf
-
-https://cezarywalenciuk.pl/blog/programing/tworzenie-klasy-generycznej-i-drzewa-binarne
-
-https://pl.wikipedia.org/wiki/Przechodzenie_drzewa
-
-https://pl.wikipedia.org/wiki/Drzewo_binarne
-
-https://pl.wikipedia.org/wiki/Binarne_drzewo_poszukiwa%C5%84
-
-http://mblachnik.pl/lib/exe/fetch.php/dydaktyka/zajecia/asd/w/3_w_drzewa.pdf
-
-https://docplayer.pl/67087240-Podstawowe-pojecia-dotyczace-drzew-podstawowe-pojecia-dotyczace-grafow-przyklady-drzew-i-grafow.html
-
-https://www.youtube.com/watch?v=ERdgwm7Whwo&t=356s
-
-https://slideplayer.pl/slide/817615/2/images/8/DRZEWA+BINARNE+Drzewo+binarne+w+teorii+graf%C3%B3w+to+drzewo%2C+w+kt%C3%B3rym+stopie%C5%84+ka%C5%BCdego+wierzcho%C5%82ka+jest+nie+wi%C4%99kszy+od+3..jpg
-
-https://eduinf.waw.pl/inf/alg/001_search/0108.php
+- https://informatyka.2ap.pl/ftp/3d/algorytmy/podr%C4%99cznik_algorytmy.pdf
+- https://cezarywalenciuk.pl/blog/programing/tworzenie-klasy-generycznej-i-drzewa-binarne
+- https://pl.wikipedia.org/wiki/Przechodzenie_drzewa
+- https://pl.wikipedia.org/wiki/Drzewo_binarne
+- https://pl.wikipedia.org/wiki/Binarne_drzewo_poszukiwa%C5%84
+- http://mblachnik.pl/lib/exe/fetch.php/dydaktyka/zajecia/asd/w/3_w_drzewa.pdf
+- https://docplayer.pl/67087240-Podstawowe-pojecia-dotyczace-drzew-podstawowe-pojecia-dotyczace-grafow-przyklady-drzew-i-grafow.html
+- https://www.youtube.com/watch?v=ERdgwm7Whwo&t=356s
+- https://slideplayer.pl/slide/817615/2/images/8/DRZEWA+BINARNE+Drzewo+binarne+w+teorii+graf%C3%B3w+to+drzewo%2C+w+kt%C3%B3rym+stopie%C5%84+ka%C5%BCdego+wierzcho%C5%82ka+jest+nie+wi%C4%99kszy+od+3..jpg
+- https://eduinf.waw.pl/inf/alg/001_search/0108.php
 
 
 
