@@ -51,11 +51,11 @@ Wykonujemy następujące obliczenia, posługując się wyżej wspomnianym wzorem
 ```(234 - 2 * 100) * 10 + 5 = 345```
 
 
-POGLĄDOWE DZIAŁANIE ALGORYTMU  
+## POGLĄDOWE DZIAŁANIE ALGORYTMU  
 
  
 
-KROK 1 
+### KROK 1 
 
  
 
@@ -65,7 +65,7 @@ Znajdź wartość kodu skrótu ciągu wzorca, używając kodu skrótu przypisane
 
  
 
-KROK 2 
+### KROK 2 
 
 Jeśli M jest długością łańcucha wzorca, zaczynamy pobierać podciąg o długości M od początku łańcucha tekstowego. Następnie znajdź wartość kodu skrótu dla podciągu i sprawdź, czy pasuje do wartości kodu skrótu ciągu wzorca. Jeśli jego dopasowanie sprawdza znak jeden po drugim, w przeciwnym razie przechodzi do następnego podłańcucha. 
 
@@ -75,7 +75,7 @@ Wartość kodu skrótu nie jest taka sama, a następnie przechodzimy do następn
 
  
 
-KROK 3 
+### KROK 3 
 
  
 
@@ -83,7 +83,7 @@ Wartość kodu skrótu nie jest taka sama, a następnie przechodzimy do następn
 
  
 
-KROK 4 
+### KROK 4 
 
  
 
@@ -91,7 +91,7 @@ Wartość kodu skrótu również nie jest taka sama, więc przechodzimy do nast�
 
  
 
-KROK 5 
+### KROK 5 
 
   
 
@@ -109,7 +109,7 @@ Wartość kodu skrótu jest tutaj taka sama, więc sprawdzamy znaki podłańcuch
 
  
 
-KROK 6 
+### KROK 6 
 
  
 
@@ -119,7 +119,7 @@ Wartość kodu skrótu bieżącego podciągu nie jest dopasowana do wartości ko
 
  
 
-KROK 7 
+### KROK 7 
 
   
 
