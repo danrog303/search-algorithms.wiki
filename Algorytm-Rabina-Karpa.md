@@ -117,7 +117,8 @@ hash value for text(t) = Σ(v * dn-1) mod 13
 ### KROK 6 
 
 Kolejnym krokiem jest porównywanie wartości skrótu wzorca z wartością skrótu tekstu. Jeśli pasują, to wykonywane jest dopasowywanie znaków.
-W powyższych przykładach wartość skrótu pierwszego okna (tj. t) pasuje do p, więc następuję przejście do dopasowania znaków między ABC i CDD. Ponieważ nie pasują do siebie, przechodzimy do następnego okna (przesuwamy nasz index znaków o +1).
+W powyższych przykładach wartość skrótu pierwszego okna (tj. t) pasuje do p, więc następuję przejście do dopasowania znaków między ABC i CDD. 
+Ponieważ nie pasują do siebie, przechodzimy do następnego okna (przesuwamy nasz index znaków o +1).
  
 ### KROK 7 
 Obliczamy wartość skrótu następnego okna, poprzez odjęcie pierwszego elementu okna i dodanie następnego, jak pokazano poniżej.
@@ -125,7 +126,8 @@ Obliczamy wartość skrótu następnego okna, poprzez odjęcie pierwszego elemen
 ```
 t = ((1 * 102) + ((2 * 101) + (3 * 100)) * 10 + (3 * 100)) mod 13 
   = 233 mod 13  
-  = 12``` 
+  = 12
+``` 
 W celu zoptymalizowania procesu obliczania wartości hash dla kolejnego okna możemy wykorzystać poprzednią  wartość skrótu w następujący sposób. 
 
 ```
@@ -133,12 +135,13 @@ t = ((d * (t - v[character to be removed] * h) + v[character to be added] ) mod 
   = ((10 * (6 - 1 * 9) + 3 )mod 13  
   = 12
 gdzie, h = dm-1 = 103-1 = 100
- ```
+```
 
 ### KROK 8
 
 Dla BCC t = 12 (≠6). Dlatego następuje przejście do kolejnego okna.
 W dalszym wyszukiwaniu otrzymamy w tekście dopasowanie do okna CDA.
+
 ![](https://cdn.programiz.com/sites/tutorial2program/files/rc-mod-txt.png)
  
 
