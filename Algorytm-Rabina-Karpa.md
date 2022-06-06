@@ -75,64 +75,74 @@ Przypisujemy wartość liczbową/wagę znakom, których będziemy używać w zad
 ![](https://cdn.programiz.com/sites/tutorial2program/files/rc-text-wieghts.png)
  
 
-
-
 ### KROK 3 
 
+ZMIENNE:
+n - długość wzoru,
+m - długość tekstu,
+d - liczba znaków w pliku wejściowym
+W naszym przypadku przypisujemy tym zmiennym następujące wartości:
+```
+m = 10,
+n = 3,
+d = 10
+```
  
-
-Wartość kodu skrótu nie jest taka sama, a następnie przechodzimy do następnego podciągu o długości M 
-
- 
-
 ### KROK 4 
 
- 
+Obliczanie wartości hash naszego wzorca za pomocą wzoru.
 
-Wartość kodu skrótu również nie jest taka sama, więc przechodzimy do następnego podłańcucha. 
+```
+hash value for pattern(p) = Σ(v * dm-1) mod 13 
+                      = ((3 * 102) + (4 * 101) + (4 * 100)) mod 13 
+                      = 344 mod 13 
+                      = 6
+```
+Wybór wartości modulo równego 13 związany jest ściśle z arytmetyką modularną, która umożliwia nam wykonywanie wszystkich obliczeń co do pojedynczej precyzji.
 
- 
+![](https://cdn.programiz.com/sites/tutorial2program/files/rc-mod-pattern.png)
 
 ### KROK 5 
 
-  
+Następnie obliczamy wartość skrótu dla okna tekstowego o rozmiarze m.
 
-Wartość kodu skrótu jest tutaj taka sama, więc sprawdzamy znaki podłańcucha jeden po drugim za pomocą ciągu wzorca. 
-
-  
-
-  
-
-  
-
- Wszystko dopasowane znaki następnie drukujemy indeks początkowy podciągu i przechodzimy do następnego podciągu o długości M, jeśli to możliwe. 
-
- 
-
- 
+```
+Dla pierwszego okna "ABC",
+hash value for text(t) = Σ(v * dn-1) mod 13 
+                  = ((1 * 102) + (2 * 101) + (3 * 100)) mod 13 
+                  = 123 mod 13  
+                  = 6   
+```
 
 ### KROK 6 
 
+Kolejnym krokiem jest porównywanie wartości skrótu wzorca z wartością skrótu tekstu. Jeśli pasują, to wykonywane jest dopasowywanie znaków.
+W powyższych przykładach wartość skrótu pierwszego okna (tj. t) pasuje do p, więc następuję przejście do dopasowania znaków między ABC i CDD. Ponieważ nie pasują do siebie, przechodzimy do następnego okna (przesuwamy nasz index znaków o +1).
  
-
-Wartość kodu skrótu bieżącego podciągu nie jest dopasowana do wartości kodu skrótu ciągu wzorca. Więc jeśli to możliwe, przejdź do następnego podciągu o długości M, w przeciwnym razie zatrzymaj się. 
-
- 
-
- 
-
 ### KROK 7 
-
+Obliczamy wartość skrótu następnego okna, poprzez odjęcie pierwszego elementu okna i dodanie następnego, jak pokazano poniżej.
   
+```
+t = ((1 * 102) + ((2 * 101) + (3 * 100)) * 10 + (3 * 100)) mod 13 
+  = 233 mod 13  
+  = 12``` 
+W celu zoptymalizowania procesu obliczania wartości hash dla kolejnego okna możemy wykorzystać poprzednią  wartość skrótu w następujący sposób. 
 
-Wartość kodu skrótu również tutaj nie została dopasowana i jest to ostateczny podciąg o długości M. W tym miejscu zatrzymujemy nasz proces. 
+```
+t = ((d * (t - v[character to be removed] * h) + v[character to be added] ) mod 13  
+  = ((10 * (6 - 1 * 9) + 3 )mod 13  
+  = 12
+gdzie, h = dm-1 = 103-1 = 100
+ ```
 
+### KROK 8
+
+Dla BCC t = 12 (≠6). Dlatego następuje przejście do kolejnego okna.
+W dalszym wyszukiwaniu otrzymamy w tekście dopasowanie do okna CDA.
+![](https://cdn.programiz.com/sites/tutorial2program/files/rc-mod-txt.png)
  
 
- 
-
-  
-
+ 
 ## Zalety  
 
 Dobrze przemyślana funkcja hashujaca może być efektywna i łatwa do implementacji.  
