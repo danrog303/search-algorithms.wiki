@@ -1,4 +1,13 @@
 ## Wyszukiwanie z hashowaniem
+### Implementacja
+> Implementację tego algorytmu można znaleźć w repozytorium GitHub, pod linkiem [HashSearch.cs](https://github.com/danrog303/search-algorithms/blob/main/src/SearchAlgorithms.Core/Algorithms/HashSearch.cs). Kod źródłowy zawiera komentarze, które umożliwiają łatwiejsze zinterpretowanie działania kodu.
+
+**Algorytm działa poprawnie dla:**  
+- znaków niestandardowych, na przykład polskich znaków
+- łańcuchów o długości do 2147483648 (rozmiar zmiennej typu Int32)
+
+**Algorytm nie działa poprawnie dla:**  
+- _nie wykryto przypadków nieprawidłowego działania algorytmu_
 
 ### Opis algorytmu
 
