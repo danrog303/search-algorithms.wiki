@@ -144,13 +144,29 @@ W dalszym wyszukiwaniu otrzymamy w tekście dopasowanie do okna CDA.
 
 ![](https://cdn.programiz.com/sites/tutorial2program/files/rc-mod-txt.png)
  
+## PSEUDOKOD
+```
+n = t.length
+m = p.length
+h = dm-1 mod q
+p = 0
+t0 = 0
+for i = 1 to m
+    p = (dp + p[i]) mod q
+    t0 = (dt0 + t[i]) mod q
+for s = 0 to n - m
+    if p = ts
+        if p[1.....m] = t[s + 1..... s + m]
+            print "pattern found at position" s
+    If s < n-m
+        ts + 1 = (d (ts - t[s + 1]h) + t[s + m + 1]) mod q
+```
 
  
 ## Zalety  
 
-Dobrze przemyślana funkcja hashujaca może być efektywna i łatwa do implementacji.  
-
-Znakomity w wyszukiwaniu wielowzorcowym. Jeżeli chcemy wyszukać w tekście wielokrotnie powtarzający się wzorzec, wystarczy stworzyć prostą wersję algorytmu Rabina-Karpa używającą filtru Blooma do sprawdzania czy skrót sprawdzanego podciągu jest równy skrótowi podciągu przez nas poszukiwanego.  
+* Dobrze przemyślana funkcja hashujaca może być efektywna i łatwa do implementacji.  
+* Znakomity w wyszukiwaniu wielowzorcowym. Jeżeli chcemy wyszukać w tekście wielokrotnie powtarzający się wzorzec, wystarczy stworzyć prostą wersję algorytmu Rabina-Karpa używającą filtru Blooma do sprawdzania czy skrót sprawdzanego podciągu jest równy skrótowi podciągu przez nas poszukiwanego.  
 
 ## Wady  
 
@@ -158,4 +174,15 @@ Znakomity w wyszukiwaniu wielowzorcowym. Jeżeli chcemy wyszukać w tekście wie
 * Algorytm Rabina-Karpa jest gorszy w wyszukiwaniu pojedynczego wzorca od algorytmów takich jak Knutha-Morrisa-Pratta czy Boyer’a-Moore’a, ponieważ jest najwolniejszy w przypadku pesymistycznego ułożenia ciągu.  
 
   
- 
+   
+
+## ŹRÓDŁA  
+
+* https://www.tutorialcup.com/pl/wywiad/ci%C4%85g/algorytm-rabin-karp.htm  
+* https://www.geeksforgeeks.org/rabin-karp-algorithm-for-pattern-searching/  
+* https://pl.wiki-base.com/7779856-rabin-karp-algorithm  
+* https://www.youtube.com/watch?v=oxd_Z1osgCk  
+* https://academy.binance.com/pl/articles/what-is-hashing  
+* https://www.programiz.com/dsa/rabin-karp-algorithm#limitations
+
+  
