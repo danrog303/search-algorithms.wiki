@@ -47,12 +47,14 @@ Znaczenie: Visit – „odwiedź”, Left – przejdź na lewe poddrzewo, Right 
 
 ![image](https://user-images.githubusercontent.com/57272901/169760461-be0a376c-b6d1-40fd-a4a3-93e605f0a14f.png)
 
-Działanie programu:
+## Działanie programu:
 Program ma za zadanie wyszukać wystąpienia podanego krótkiego łańcucha znaków(needle) w długim łańcuchu znaków(haystack). 
+
 ![image](https://user-images.githubusercontent.com/97958715/172072587-3e574603-dc80-42be-b96b-fd0cd924a7d6.png)
 
 
 Długi łańcuch jest rozbijany na poszczególne znaki
+
 ![image](https://user-images.githubusercontent.com/97958715/172072597-c7a25850-7f83-44dc-a6ea-713b31f40bb6.png)
 
  
@@ -61,22 +63,19 @@ Z tego względu program działa poprawnie tylko dla posortowanego łańcucha. Na
 
 
 
-
+## Pseudokod:
 
 
 Każdy węzeł drzewa to obiekt:
-/// <summary>
-        /// Konstruktor umożliwiający stworzenie obiektu reprezentującego pojedynczy węzeł drzewa binarnego.
-        /// </summary>
-        /// <param name="data">Znak do zapisania w węźle</param>
-        /// <param name="elemNumber">Pozycja, na której znak pojawił się w oryginalnym łańcuchu</param>
-        public BinaryTreeNode(char data, int elemNumber)
-        {
-            this.Data = data;
-            this.ElemNumber = elemNumber;
-  }
 
-Tworzenie drzewa pseudokod:
+public BinaryTreeNode(char data, int elemNumber)
+{
+   this.Data = data;
+   this.ElemNumber = elemNumber;
+}
+
+
+Tworzenie drzewa:
 Wstawianie węzła
 Wstaw(Drzewo, nowyWezel)
 1. If (Drzewo.korzen==null)
@@ -118,32 +117,46 @@ wezel = Znajdz(wezel, wartosc)
 
 
 
-Ważne informacje o programie:
+## Ważne informacje o programie:
+
 Algorytm działa wyłącznie na posortowanych łańcuchach znaków i zwraca poprawne dane tylko wtedy, gdy szukamy wyłącznie jednego znaku.
 
 Plusy:
+
 Algorytm wyszukuje polskie znaki.
 
 Minusy:
+
 Długi czas wykonywania się względem innych algorytmów:
+
 ![image](https://user-images.githubusercontent.com/97958715/172072613-41b5037a-5cc8-4522-9b25-0f6182f38c2d.png)
  
 Program działa tylko dla bardzo wąskiej grupy przypadków
 
-Wyszukiwanie w dużym zbiorze znaków powoduje błąd programu i wyświetlenie StackOverflowException z powodu wejścia w zbyt głęboką rekurencję. Granicą działania programu jest ok 15000 znaków. 
+Wyszukiwanie w dużym zbiorze znaków powoduje błąd programu i wyświetlenie StackOverflowException z powodu wejścia w zbyt głęboką rekurencję. Granicą działania programu jest dokładnie 8314 znaków w długim ciągu.(dla 8315 program już nie działa)
 
 
 
 Źródła:
+
 https://informatyka.2ap.pl/ftp/3d/algorytmy/podr%C4%99cznik_algorytmy.pdf
+
 https://cezarywalenciuk.pl/blog/programing/tworzenie-klasy-generycznej-i-drzewa-binarne
+
 https://pl.wikipedia.org/wiki/Przechodzenie_drzewa
+
 https://pl.wikipedia.org/wiki/Drzewo_binarne
+
 https://pl.wikipedia.org/wiki/Binarne_drzewo_poszukiwa%C5%84
+
 http://mblachnik.pl/lib/exe/fetch.php/dydaktyka/zajecia/asd/w/3_w_drzewa.pdf
+
 https://docplayer.pl/67087240-Podstawowe-pojecia-dotyczace-drzew-podstawowe-pojecia-dotyczace-grafow-przyklady-drzew-i-grafow.html
+
 https://www.youtube.com/watch?v=ERdgwm7Whwo&t=356s
+
 https://slideplayer.pl/slide/817615/2/images/8/DRZEWA+BINARNE+Drzewo+binarne+w+teorii+graf%C3%B3w+to+drzewo%2C+w+kt%C3%B3rym+stopie%C5%84+ka%C5%BCdego+wierzcho%C5%82ka+jest+nie+wi%C4%99kszy+od+3..jpg
+
 https://eduinf.waw.pl/inf/alg/001_search/0108.php
 
 
