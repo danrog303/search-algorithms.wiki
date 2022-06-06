@@ -39,7 +39,7 @@ h: d ^ (m-1)
 ```
  
 
-**Jak działa powyższe wyrażenie? **
+**Jak działa powyższe wyrażenie?**
  
 Obliczamy wartość dziesiętną bieżącego podciągu wykorzystując wartość poprzedniego. 
 Dla przykładu załóżmy, że długość podciągu (wzoru) wynosi 3, a ciąg to „23456”. 
