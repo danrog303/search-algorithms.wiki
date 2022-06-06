@@ -1,11 +1,11 @@
 ## Algorytm Rabina-Karpa
 ### Implementacja
-Algorytm działa poprawnie dla:  
+**Algorytm działa poprawnie dla:**  
 - znaków niestandardowych, na przykład polskich znaków
 - łańcuchów o długości do 2147483648 (rozmiar zmiennej typu Int32)
 
-Algorytm nie działa poprawnie dla:  
-_nie wykryto przypadków nieprawidłowego działania algorytmu_
+**Algorytm nie działa poprawnie dla:**  
+- _nie wykryto przypadków nieprawidłowego działania algorytmu_
 
 ### Opis algorytmu
 
