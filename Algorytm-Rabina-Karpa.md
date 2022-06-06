@@ -53,27 +53,28 @@ Wykonujemy następujące obliczenia, posługując się wyżej wspomnianym wzorem
 
 ## POGLĄDOWE DZIAŁANIE ALGORYTMU  
 
- 
+Pobierana jest sekwencja znaków i sprawdzana pod kątem obecności wymaganego ciągu. Jeśli taka możliwość zostanie znaleziona, wykonywane jest dopasowywanie znaków.
 
 ### KROK 1 
 
- 
+Niech nasz tekst wygląda następująco:
+![](https://cdn.programiz.com/sites/tutorial2program/files/rc-text.png)
 
-Znajdź wartość kodu skrótu ciągu wzorca, używając kodu skrótu przypisanego do znaków. 
 
- 
 
- 
+A ciąg do wyszukania w powyższym tekście to:
+![](https://cdn.programiz.com/sites/tutorial2program/files/rc-pattern.png)
+
+
 
 ### KROK 2 
 
-Jeśli M jest długością łańcucha wzorca, zaczynamy pobierać podciąg o długości M od początku łańcucha tekstowego. Następnie znajdź wartość kodu skrótu dla podciągu i sprawdź, czy pasuje do wartości kodu skrótu ciągu wzorca. Jeśli jego dopasowanie sprawdza znak jeden po drugim, w przeciwnym razie przechodzi do następnego podłańcucha. 
+Przypisujemy wartość liczbową/wagę znakom, których będziemy używać w zadaniu. W wybranym przykładzie znajduję się tylko dziesięć pierwszych liter alfabetu (tj. A do J).
 
+![](https://cdn.programiz.com/sites/tutorial2program/files/rc-text-wieghts.png)
  
 
-Wartość kodu skrótu nie jest taka sama, a następnie przechodzimy do następnego podciągu o długości M (4) 
 
- 
 
 ### KROK 3 
 
