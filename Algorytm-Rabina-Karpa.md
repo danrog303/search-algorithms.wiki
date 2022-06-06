@@ -50,4 +50,97 @@ Wykonujemy następujące obliczenia, posługując się wyżej wspomnianym wzorem
  
 ```(234 - 2 * 100) * 10 + 5 = 345```
 
+
+POGLĄDOWE DZIAŁANIE ALGORYTMU  
+
+ 
+
+KROK 1 
+
+ 
+
+Znajdź wartość kodu skrótu ciągu wzorca, używając kodu skrótu przypisanego do znaków. 
+
+ 
+
+ 
+
+KROK 2 
+
+Jeśli M jest długością łańcucha wzorca, zaczynamy pobierać podciąg o długości M od początku łańcucha tekstowego. Następnie znajdź wartość kodu skrótu dla podciągu i sprawdź, czy pasuje do wartości kodu skrótu ciągu wzorca. Jeśli jego dopasowanie sprawdza znak jeden po drugim, w przeciwnym razie przechodzi do następnego podłańcucha. 
+
+ 
+
+Wartość kodu skrótu nie jest taka sama, a następnie przechodzimy do następnego podciągu o długości M (4) 
+
+ 
+
+KROK 3 
+
+ 
+
+Wartość kodu skrótu nie jest taka sama, a następnie przechodzimy do następnego podciągu o długości M 
+
+ 
+
+KROK 4 
+
+ 
+
+Wartość kodu skrótu również nie jest taka sama, więc przechodzimy do następnego podłańcucha. 
+
+ 
+
+KROK 5 
+
+  
+
+Wartość kodu skrótu jest tutaj taka sama, więc sprawdzamy znaki podłańcucha jeden po drugim za pomocą ciągu wzorca. 
+
+  
+
+  
+
+  
+
+ Wszystko dopasowane znaki następnie drukujemy indeks początkowy podciągu i przechodzimy do następnego podciągu o długości M, jeśli to możliwe. 
+
+ 
+
+ 
+
+KROK 6 
+
+ 
+
+Wartość kodu skrótu bieżącego podciągu nie jest dopasowana do wartości kodu skrótu ciągu wzorca. Więc jeśli to możliwe, przejdź do następnego podciągu o długości M, w przeciwnym razie zatrzymaj się. 
+
+ 
+
+ 
+
+KROK 7 
+
+  
+
+Wartość kodu skrótu również tutaj nie została dopasowana i jest to ostateczny podciąg o długości M. W tym miejscu zatrzymujemy nasz proces. 
+
+ 
+
+ 
+
+  
+
+## Zalety  
+
+Dobrze przemyślana funkcja hashujaca może być efektywna i łatwa do implementacji.  
+
+Znakomity w wyszukiwaniu wielowzorcowym. Jeżeli chcemy wyszukać w tekście wielokrotnie powtarzający się wzorzec, wystarczy stworzyć prostą wersję algorytmu Rabina-Karpa używającą filtru Blooma do sprawdzania czy skrót sprawdzanego podciągu jest równy skrótowi podciągu przez nas poszukiwanego.  
+
+## Wady  
+
+* Istnieje znacznie więcej szybszych algorytmów dopasowujących wzorzec do podanego łańcucha znaków.  
+* Algorytm Rabina-Karpa jest gorszy w wyszukiwaniu pojedynczego wzorca od algorytmów takich jak Knutha-Morrisa-Pratta czy Boyer’a-Moore’a, ponieważ jest najwolniejszy w przypadku pesymistycznego ułożenia ciągu.  
+
+  
  
