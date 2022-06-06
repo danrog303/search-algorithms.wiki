@@ -63,6 +63,7 @@ Niech nasz tekst wygląda następująco:
 
 
 A ciąg do wyszukania w powyższym tekście to:
+
 ![](https://cdn.programiz.com/sites/tutorial2program/files/rc-pattern.png)
 
 
