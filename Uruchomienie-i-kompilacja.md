@@ -15,4 +15,4 @@ $ msbuild.exe
 ```
 
 ### Używając prekompilowanych paczek
-Pod adresem https://github.com/danrog303/search-algorithms/releases można znaleźć gotowe, skompilowane pliki exe. Wystarczy je uruchomić, aby móc skorzystać ze wszystkich funkcji projektu.
+Pod adresem https://github.com/danrog303/search-algorithms/releases można znaleźć gotowe, skompilowane pliki exe. Wystarczy je uruchomić, aby móc skorzystać ze wszystkich funkcji projektu. Przed uruchomieniem należy zainstalować **.NET Framework 4.8**. Pakiet ten można znaleźć na oficjalnej stronie wydawcy (Microsoftu).
