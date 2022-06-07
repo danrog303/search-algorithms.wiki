@@ -17,3 +17,7 @@ Algorytm wyszukiwania sekwencyjnego przechodzi przez każdy element zbioru danyc
 
 ### Minusy algorytmu:
 - Nieefektywny dla dużych zbiorów danych.
+
+### Źródła:
+- https://eduinf.waw.pl/inf/alg/001_search/0030.php
+- https://strefainzyniera.pl/artykul/1066/wyszukiwanie-liniowe
