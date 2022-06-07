@@ -52,3 +52,9 @@ Gdzie:
 - Duża złożoność obliczeniowa i pamięciowa,
 - Im więcej jest znaków w łańcuch tekstu przeszukiwanego i wzorca tym dłuższy jest czas znalezienie wyniku.
 - Działa tylko dla znaków z tabeli ASCII
+
+### Źródła:
+- https://mateuszrus.pl/algorytm-boyera-moorea/
+- https://home.math.uni.lodz.pl/horzel/wp-content/uploads/sites/3/2017/04/poszukiwanie_wzorca_nowy.pdf
+- https://eduinf.waw.pl/inf/alg/001_search/0051.php
+- https://eduinf.waw.pl/inf/alg/001_search/0050.php
