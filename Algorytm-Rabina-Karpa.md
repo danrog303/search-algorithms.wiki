@@ -176,7 +176,7 @@ for s = 0 to n - m
   
    
 
-## ŹRÓDŁA  
+### Źródła:
 
 * https://www.tutorialcup.com/pl/wywiad/ci%C4%85g/algorytm-rabin-karp.htm  
 * https://www.geeksforgeeks.org/rabin-karp-algorithm-for-pattern-searching/  
