@@ -133,17 +133,17 @@ wezel = Znajdz(wezel, wartosc)
 ## Ważne informacje o algorytmie:
 Algorytm działa wyłącznie na posortowanych łańcuchach znaków i zwraca poprawne dane tylko wtedy, gdy szukamy wyłącznie jednego znaku.
 
-Plusy:
+### Plusy:
 - Algorytm wyszukuje znaki również spoza tabeli ASCII.
 
-Minusy:
+### Minusy:
 - Długi czas wykonywania się względem innych algorytmów:
 - Program działa tylko dla bardzo wąskiej grupy przypadków (mały rozmiar łańcucha źródłowego i możliwość szukania wyłącznie pojedynczych znaków)
 
 
 
 
-Źródła:
+### Źródła:
 - https://informatyka.2ap.pl/ftp/3d/algorytmy/podr%C4%99cznik_algorytmy.pdf
 - https://cezarywalenciuk.pl/blog/programing/tworzenie-klasy-generycznej-i-drzewa-binarne
 - https://pl.wikipedia.org/wiki/Przechodzenie_drzewa
