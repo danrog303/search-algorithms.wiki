@@ -17,3 +17,9 @@ Algorytm KMP działa według zasady, że po wystąpieniu niezgodności ze wzorce
 ### Minusy algorytmu:
 - dłuższy czas obliczania tablicy
 - istnieją wyjątki, kiedy nie jest zbyt efektywny
+
+### Źródła:
+- http://www.algorytm.org/przetwarzanie-tekstu/algorytm-kmp-knutha-morrisa-pratta/kmp-c.html
+- https://pl.wikipedia.org/wiki/Algorytm_Knutha-Morrisa-Pratta
+- https://blog.robertolechowski.com/algorytm-knuth-morris-pratt/
+- math.uni.lodz.pl/~horzel/ZA_2008/6_poszukiwanie_wzorca.pdf
